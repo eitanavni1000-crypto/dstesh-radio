@@ -1,0 +1,67 @@
+<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>dstesh test</title></head><body style="font:14px sans-serif;background:#000;color:#fff"><h3 id="h">בודק...</h3><ol id="r"></ol><script>window.window=window;
+const STW = n => `https://playerservices.streamtheworld.com/api/livestream-redirect/${n}.mp3`;
+const CYB = p => `https://cdn.cybercdn.live/${p}/icecast.audio`;
+const R100 = (p, hls) => `https://gb25.streamgates.net/radios-audio/${p}/${hls ? 'playlist.m3u8' : 'icecast.audio'}`;
+window.STATIONS = [
+{ id:'kanbet', urls:[STW('KAN_BET'),'https://28563.live.streamtheworld.com/KAN_BET.mp3','https://25583.live.streamtheworld.com/KAN_BET.mp3','https://r.il.cdn-redge.media/livehls/oil/kancdn-live/live/radio/kan_reshet_bet/live.livx/playlist.m3u8?renditions'] },
+{ id:'glglz', urls:['https://glzwizzlv.bynetcdn.com/glglz_mp3?awCollectionId=misc&awEpisodeId=glglz','https://glzicylv01.bynetcdn.com/glglz_mp3','https://api.bynetcdn.com/Redirector/glz/glglz/ICE-LIVE'] },
+{ id:'glz', urls:['https://glzwizzlv.bynetcdn.com/glz_mp3?awCollectionId=misc&awEpisodeId=glz'] },
+{ id:'kangimel', urls:[STW('KAN_GIMMEL'),'https://27873.live.streamtheworld.com/KAN_GIMMEL.mp3'] },
+{ id:'kan88', urls:[STW('KAN_88'),'https://29073.live.streamtheworld.com/KAN_88.mp3'] },
+{ id:'eco99', urls:['https://eco-live.mediacast.co.il/99fm_aac','https://eco01.livecdn.biz/ecolive/99fm_aac/icecast.audio?hash=1559501510715.m4a'] },
+{ id:'galeiisrael', urls:[CYB('Galei_Israel/Live')] },
+{ id:'103fm', urls:[CYB('103FM/Live')] },
+{ id:'102fm', urls:['https://102.livecdn.biz/102fm_aac'] },
+{ id:'radios100', urls:[CYB('Radios_100FM/Audio')] },
+{ id:'darom', urls:[CYB('Darom_97FM/Live')] },
+{ id:'hatahana', urls:[CYB('Hatahana_1015/Live_Audio')] },
+{ id:'haifa', urls:['https://1075.livecdn.biz/radiohaifa'] },
+{ id:'jlm101', urls:['https://radio.streamgates.net/stream/101fm'] },
+{ id:'lev91', urls:[CYB('Lev_Hamedina/Audio')] },
+{ id:'emtza90', urls:[CYB('Emtza_Haderech/Live_Audio')] },
+{ id:'kolrega', urls:[CYB('Kol_Rega/Live_Audio')] },
+{ id:'nostalgia963', urls:['https://cdna.streamgates.net/radios-audio/Nostalgia_963fm/icecast.audio'] },
+{ id:'kantarbut', urls:[STW('KAN_TARBUT')] },
+{ id:'kanmusica', urls:[STW('KAN_KOL_HAMUSICA')] },
+{ id:'kanreka', urls:['https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/radio/kan_reka/live.livx/playlist.m3u8?renditions'] },
+{ id:'kolchai', urls:['https://media2.93fm.co.il/live-new'] },
+{ id:'kolchaimusic', urls:['https://media2.93fm.co.il/livemusic'] },
+{ id:'kolplay', urls:[CYB('Kol_Barama/Music')] },
+{ id:'breslev', urls:['https://stream.radiobreslev.co.il/live'] },
+{ id:'ketzev', urls:['https://liveradio.co.il:9040/stream'] },
+{ id:'ashams', urls:['https://cdna.streamgates.net/Ashams/Live/icecast.audio'] },
+{ id:'d100hits', urls:[R100('100Hits',1)] },
+{ id:'d100top40', urls:[R100('100Top40')] },
+{ id:'d100nost', urls:[R100('100Nostalgia',1)] },
+{ id:'d100retro', urls:[R100('100Retro')] },
+{ id:'d10090s', urls:[R100('10090s')] },
+{ id:'d100hot', urls:[R100('91Hot')] },
+{ id:'d100dance', urls:[R100('100Dance')] },
+{ id:'d100greek', urls:[R100('100Greek')] },
+{ id:'d100hiphop', urls:[R100('100Hiphop')] },
+{ id:'d100jazz', urls:[R100('100Jazz')] },
+{ id:'d100chill', urls:[R100('100Chillout',1)] },
+{ id:'glglzrock', urls:['https://glzwizzlv.bynetcdn.com/glglz_rock_mp3'] },
+{ id:'zerock', urls:['https://rocky.kupernet.com/stream'] },
+{ id:'d100rock', urls:[R100('100Rock',1)] },
+{ id:'jointblues', urls:['https://jointil.com/stream-blues'] },
+{ id:'d100blues', urls:[R100('100Blues',1)] },
+{ id:'rdmix', urls:['https://cast1.torontocast.com:4610/stream'] },
+{ id:'80szoom', urls:[STW('SAM03AAC226_SC')] },
+{ id:'virginit', urls:['https://icy.unitedradio.it/Virgin.mp3'] },
+{ id:'rockfm969', urls:['https://az10.yesstreaming.net:8060/radio.mp3'] },
+{ id:'greatmetal', urls:['https://cast1.torontocast.com:4660/stream'] },
+{ id:'metalrock', urls:['https://kathy.torontocast.com:2800/;'] },
+{ id:'somametal', urls:['https://ice6.somafm.com/metal-128-aac'] },
+{ id:'kexp', urls:['https://kexp.streamguys1.com/kexp160.aac'] },
+{ id:'bestofalt', urls:['https://bestofrockfm.stream.vip/altrock/mp3-256/bestofrock.fm/'] },
+{ id:'d100britpop', urls:[R100('100Britpop',1)] },
+{ id:'pinkfloyd', urls:['https://streaming.exclusive.radio/er-app/pinkfloydhits/icecast.audio'] },
+{ id:'neuradio', urls:['https://nr9.newradio.it/proxy/ebaruffa?mp=/stream'] },
+];
+(async()=>{const S=window.STATIONS,R=document.getElementById('r');let done=0,ok=0;
+async function tryUrl(u){if(/\.m3u8/i.test(u)){try{const r=await fetch(u);const t=await r.text();return r.ok&&t.includes('#EXTM3U')?'hls-ok':'hls-bad'}catch(e){return 'hls-err'}}
+return new Promise(res=>{const a=new Audio();a.muted=true;let f=0;const fin=v=>{if(f)return;f=1;a.pause();a.removeAttribute('src');a.load();res(v)};a.onplaying=()=>fin('ok');a.onerror=()=>fin('err');setTimeout(()=>fin('timeout'),14000);a.src=u;a.play().catch(e=>fin('play-'+e.name))})}
+async function test(s){let out=[];for(const u of s.urls){const v=await tryUrl(u);out.push(v);if(v==='ok'||v==='hls-ok')break}const good=out.some(v=>v==='ok'||v==='hls-ok');if(good)ok++;const li=document.createElement('li');li.textContent=(good?'OK ':'FAIL ')+s.id+' '+out.join(',');R.appendChild(li);done++;document.getElementById('h').textContent='done '+done+'/'+S.length+' ok '+ok}
+const q=[...S];await Promise.all(Array.from({length:6},async()=>{while(q.length)await test(q.shift())}));document.getElementById('h').textContent='FINISHED '+ok+'/'+S.length})()
+</script></body></html>
