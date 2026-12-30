@@ -1,4 +1,4 @@
-<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>dstesh test</title></head><body style="font:14px sans-serif;background:#000;color:#fff"><h3 id="h">בודק...</h3><ol id="r"></ol><script>window.window=window;
+<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><title>dstesh test</title></head><body style="font:14px sans-serif;background:#000;color:#fff"><button id="go" style="font-size:20px;padding:10px">התחל בדיקה</button><h3 id="h">ממתין</h3><ol id="r"></ol><script>
 const STW = n => `https://playerservices.streamtheworld.com/api/livestream-redirect/${n}.mp3`;
 const CYB = p => `https://cdn.cybercdn.live/${p}/icecast.audio`;
 const R100 = (p, hls) => `https://gb25.streamgates.net/radios-audio/${p}/${hls ? 'playlist.m3u8' : 'icecast.audio'}`;
@@ -59,9 +59,10 @@ window.STATIONS = [
 { id:'pinkfloyd', urls:['https://streaming.exclusive.radio/er-app/pinkfloydhits/icecast.audio'] },
 { id:'neuradio', urls:['https://nr9.newradio.it/proxy/ebaruffa?mp=/stream'] },
 ];
-(async()=>{const S=window.STATIONS,R=document.getElementById('r');let done=0,ok=0;
-async function tryUrl(u){if(/\.m3u8/i.test(u)){try{const r=await fetch(u);const t=await r.text();return r.ok&&t.includes('#EXTM3U')?'hls-ok':'hls-bad'}catch(e){return 'hls-err'}}
-return new Promise(res=>{const a=new Audio();a.muted=true;let f=0;const fin=v=>{if(f)return;f=1;a.pause();a.removeAttribute('src');a.load();res(v)};a.onplaying=()=>fin('ok');a.onerror=()=>fin('err');setTimeout(()=>fin('timeout'),14000);a.src=u;a.play().catch(e=>fin('play-'+e.name))})}
-async function test(s){let out=[];for(const u of s.urls){const v=await tryUrl(u);out.push(v);if(v==='ok'||v==='hls-ok')break}const good=out.some(v=>v==='ok'||v==='hls-ok');if(good)ok++;const li=document.createElement('li');li.textContent=(good?'OK ':'FAIL ')+s.id+' '+out.join(',');R.appendChild(li);done++;document.getElementById('h').textContent='done '+done+'/'+S.length+' ok '+ok}
-const q=[...S];await Promise.all(Array.from({length:6},async()=>{while(q.length)await test(q.shift())}));document.getElementById('h').textContent='FINISHED '+ok+'/'+S.length})()
+document.getElementById('go').onclick=async()=>{const S=window.STATIONS,R=document.getElementById('r');let done=0,ok=0;
+const pool=Array.from({length:6},()=>{const a=new Audio();a.muted=true;a.play().catch(()=>{});return a});
+async function tryUrl(u,a){if(/\.m3u8/i.test(u)){try{const r=await fetch(u);const t=await r.text();return r.ok&&t.includes('#EXTM3U')?'hls-ok':'hls-bad'}catch(e){return 'hls-err'}}
+return new Promise(res=>{let f=0;const fin=v=>{if(f)return;f=1;a.onplaying=a.onerror=null;a.pause();a.removeAttribute('src');a.load();res(v)};a.onplaying=()=>fin('ok');a.onerror=()=>fin('err');setTimeout(()=>fin('timeout'),14000);a.src=u;a.play().catch(e=>fin('play-'+e.name))})}
+async function test(s,a){let out=[];for(const u of s.urls){const v=await tryUrl(u,a);out.push(v);if(v==='ok'||v==='hls-ok')break}const good=out.some(v=>v==='ok'||v==='hls-ok');if(good)ok++;const li=document.createElement('li');li.textContent=(good?'OK ':'FAIL ')+s.id+' '+out.join(',');R.appendChild(li);done++;document.getElementById('h').textContent='done '+done+'/'+S.length+' ok '+ok}
+const q=[...S];await Promise.all(pool.map(async a=>{while(q.length)await test(q.shift(),a)}));document.getElementById('h').textContent='FINISHED '+ok+'/'+S.length};
 </script></body></html>
